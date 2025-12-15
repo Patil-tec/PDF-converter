@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Converter - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .full-screen-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .home-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: none;
+            max-width: 1000px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border: none;
+        }
+        .card-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .card-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .card-body {
+            padding: 40px;
+        }
+        .conversion-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .conversion-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .conversion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+        .conversion-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .conversion-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .conversion-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .btn-conversion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-conversion:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .card-title {
+                font-size: 2rem;
+            }
+            .conversion-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="full-screen-container">
+        <div class="card home-card">
+            <div class="card-header">
+                <h1 class="card-title"><i class="fas fa-magic me-3"></i>Document Converter</h1>
+                <p class="card-subtitle">Choose your conversion type</p>
+            </div>
+            <div class="card-body">
+                <div class="conversion-types">
+                    <div class="conversion-card">
+                        <div class="conversion-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="conversion-title">Document Conversion</div>
+                        <div class="conversion-desc">Convert between various document formats like PDF, DOCX, TXT, RTF, ODT, CSV</div>
+                        <a href="{% url 'convert' %}" class="btn-conversion">Start Converting</a>
+                    </div>
+                    <div class="conversion-card">
+                        <div class="conversion-icon"><i class="fas fa-images"></i></div>
+                        <div class="conversion-title">Image Conversion</div>
+                        <div class="conversion-desc">Convert images to PDF or extract images from PDF documents</div>
+                        <a href="{% url 'image_convert' %}" class="btn-conversion">Convert Images</a>
+                    </div>
+                    <div class="conversion-card">
+                        <div class="conversion-icon"><i class="fas fa-file-spreadsheet"></i></div>
+                        <div class="conversion-title">Spreadsheet Conversion</div>
+                        <div class="conversion-desc">Convert Excel files and other spreadsheet formats</div>
+                        <a href="#" class="btn-conversion">Coming Soon</a>
+                    </div>
+                    <div class="conversion-card">
+                        <div class="conversion-icon"><i class="fas fa-presentation"></i></div>
+                        <div class="conversion-title">Presentation Conversion</div>
+                        <div class="conversion-desc">Convert PowerPoint and other presentation formats</div>
+                        <a href="#" class="btn-conversion">Coming Soon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
